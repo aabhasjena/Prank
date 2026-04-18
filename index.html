@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure System</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      overflow: hidden;
+      margin: 0;
+    }
+    #terminal {
+      padding: 20px;
+      white-space: pre-line;
+    }
+    .glitch {
+      animation: glitch 0.2s infinite;
+    }
+    @keyframes glitch {
+      0% { transform: translate(2px, -2px); }
+      50% { transform: translate(-2px, 2px); }
+      100% { transform: translate(2px, -2px); }
+    }
+    #final {
+      display: none;
+      text-align: center;
+      color: white;
+      font-size: 40px;
+      margin-top: 20%;
+    }
+  </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div id="final">😂 GOTCHA BRO! YOU'VE BEEN PRANKED!</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const friendName = "Rahul"; // 🔥 CHANGE THIS
+
+const lines = [
+  "Initializing Secure Connection...",
+  "Connecting to AI Surveillance Server...",
+  "Bypassing Firewall...",
+  "Accessing Device Camera...",
+  "Scanning Face Data...",
+  "Matching Identity...",
+  "Identity Matched: " + friendName,
+  "Extracting Personal Data...",
+  "Uploading Files to Server...",
+];
+
+let i = 0;
+
+function typeLine() {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(typeLine, 700);
+  } else {
+    startCountdown();
+  }
+}
+
+function startCountdown() {
+  let count = 10;
+  let interval = setInterval(() => {
+    terminal.innerHTML += "\nUploading in: " + count;
+    count--;
+
+    if (count < 0) {
+      clearInterval(interval);
+      glitchEffect();
+    }
+  }, 500);
+}
+
+function glitchEffect() {
+  document.body.classList.add("glitch");
+  setTimeout(() => {
+    document.body.classList.remove("glitch");
+    document.body.innerHTML = "<div id='final'>😂 RELAX " + friendName + "! IT'S JUST A PRANK 😎</div>";
+  }, 1500);
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
