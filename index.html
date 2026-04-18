@@ -1,91 +1,115 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Secure System</title>
-  <style>
-    body {
-      background: black;
-      color: #00ff00;
-      font-family: monospace;
-      overflow: hidden;
-      margin: 0;
-    }
-    #terminal {
-      padding: 20px;
-      white-space: pre-line;
-    }
-    .glitch {
-      animation: glitch 0.2s infinite;
-    }
-    @keyframes glitch {
-      0% { transform: translate(2px, -2px); }
-      50% { transform: translate(-2px, 2px); }
-      100% { transform: translate(2px, -2px); }
-    }
-    #final {
-      display: none;
-      text-align: center;
-      color: white;
-      font-size: 40px;
-      margin-top: 20%;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Gracy Analysis 😈</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: black;
+  color: white;
+}
+
+h1 {
+  margin-top: 40px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  background: rgb(109, 7, 7);
+  color: white;
+  cursor: pointer;
+}
+
+#screen2, #final {
+  display: none;
+}
+
+#loadingText {
+  margin-top: 40px;
+  font-size: 24px;
+}
+
+img {
+  width: 300px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+</style>
 </head>
+
 <body>
 
-<div id="terminal"></div>
-<div id="final">😂 GOTCHA BRO! YOU'VE BEEN PRANKED!</div>
+<h1>🤖 AI Personality Checker</h1>
+<h2>Enter Name: <span style="color:yellow;">Gracy</span></h2>
+
+<button onclick="start()">Check Personality 🔍</button>
+
+<div id="screen2">
+  <div id="loadingText"></div>
+</div>
+
+<div id="final">
+  <img src="https://i.imgur.com/3ZQ3Z3Z.png">
+  <h1>🐘 GENDA SWAMI 😂</h1>
+  <h2 id="roast"></h2>
+</div>
 
 <script>
-const terminal = document.getElementById("terminal");
-const friendName = "Rahul"; // 🔥 CHANGE THIS
+function start() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("screen2").style.display = "block";
 
-const lines = [
-  "Initializing Secure Connection...",
-  "Connecting to AI Surveillance Server...",
-  "Bypassing Firewall...",
-  "Accessing Device Camera...",
-  "Scanning Face Data...",
-  "Matching Identity...",
-  "Identity Matched: " + friendName,
-  "Extracting Personal Data...",
-  "Uploading Files to Server...",
-];
+  let texts = [
+    "🔍 Scanning Gracy's Brain...",
+    "🧠 Very Low Data Found...",
+    "😂 Detecting Drama Level...",
+    "⚠️ Overacting Detected...",
+    "💅 Attitude Level: 9999",
+    "🤡 Logic Level: Not Found",
+    "🐘 Connecting to Genda Database..."
+  ];
 
-let i = 0;
-
-function typeLine() {
-  if (i < lines.length) {
-    terminal.innerHTML += lines[i] + "\n";
+  let i = 0;
+  let loader = setInterval(() => {
+    document.getElementById("loadingText").innerHTML = texts[i];
     i++;
-    setTimeout(typeLine, 700);
-  } else {
-    startCountdown();
-  }
-}
 
-function startCountdown() {
-  let count = 10;
-  let interval = setInterval(() => {
-    terminal.innerHTML += "\nUploading in: " + count;
-    count--;
-
-    if (count < 0) {
-      clearInterval(interval);
-      glitchEffect();
+    if (i == texts.length) {
+      clearInterval(loader);
+      showFinal();
     }
-  }, 500);
-}
-
-function glitchEffect() {
-  document.body.classList.add("glitch");
-  setTimeout(() => {
-    document.body.classList.remove("glitch");
-    document.body.innerHTML = "<div id='final'>😂 RELAX " + friendName + "! IT'S JUST A PRANK 😎</div>";
   }, 1500);
 }
 
-typeLine();
+function showFinal() {
+  document.getElementById("screen2").style.display = "none";
+  document.getElementById("final").style.display = "block";
+
+  let roasts = [
+    "Gracy = Certified Drama Queen 🤣",
+    "Gracy ka dimaag buffering me hai 😂",
+    "Gracy detected as Genda Swami 🐘",
+    "System says: Too much nakhra 💅",
+    "Warning: High level nautanki found 🤡"
+  ];
+
+  let random = roasts[Math.floor(Math.random() * roasts.length)];
+  document.getElementById("roast").innerText = random;
+
+  let audio = new Audio("https://www.myinstants.com/media/sounds/vine-boom.mp3");
+  audio.play();
+
+  setTimeout(() => {
+    alert("😂 Share this with Gracy NOW!");
+  }, 1000);
+}
 </script>
 
 </body>
