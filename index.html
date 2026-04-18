@@ -2,27 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Gracy Analysis 😈</title>
+<title>AI Personality Report</title>
 
 <style>
 body {
   margin: 0;
-  font-family: Arial;
+  font-family: 'Segoe UI', Arial;
   text-align: center;
-  background: black;
-  color: white;
+  background: #0d1117;
+  color: #e6edf3;
 }
 
 h1 {
   margin-top: 40px;
+  font-weight: 500;
 }
 
 button {
-  padding: 15px 25px;
-  font-size: 20px;
+  padding: 15px 30px;
+  font-size: 18px;
   border: none;
-  border-radius: 10px;
-  background: rgb(109, 7, 7);
+  border-radius: 8px;
+  background: #238636;
   color: white;
   cursor: pointer;
 }
@@ -33,32 +34,59 @@ button {
 
 #loadingText {
   margin-top: 40px;
-  font-size: 24px;
+  font-size: 22px;
+  color: #58a6ff;
+}
+
+.report-box {
+  margin-top: 40px;
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+  background: #161b22;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: left;
+  line-height: 1.6;
 }
 
 img {
-  width: 300px;
+  width: 320px;
   border-radius: 20px;
   margin-top: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
 }
 </style>
 </head>
 
 <body>
 
-<h1>🤖 AI Personality Checker</h1>
-<h2>Enter Name: <span style="color:yellow;">Gracy</span></h2>
+<h1>🤖 AI Personality Analysis System</h1>
+<h3>Subject: <span style="color:#f2cc60;">Gracy</span></h3>
 
-<button onclick="start()">Check Personality 🔍</button>
+<button onclick="start()">Generate Report</button>
 
 <div id="screen2">
   <div id="loadingText"></div>
 </div>
 
 <div id="final">
-  <img src="https://i.imgur.com/3ZQ3Z3Z.png">
-  <h1>🐘 GENDA SWAMI 😂</h1>
+
+  <div class="report-box">
+    <h2>📄 Final Report</h2>
+    <p><strong>Name:</strong> Gracy</p>
+    <p><strong>Personality Type:</strong> Highly Unpredictable</p>
+    <p><strong>Confidence Level:</strong> 99.98%</p>
+    <p><strong>Behavior Analysis:</strong> Excessive drama patterns detected, attention-seeking signals high, logic modules unstable.</p>
+    <p><strong>Conclusion:</strong> System has matched subject with rare species...</p>
+  </div>
+
+  <!-- YOUR HIPPO IMAGE -->
+  <img src="https://media.istockphoto.com/id/93216623/photo/grown-hippopotamus-aged-30-years-on-a-white-background.jpg?s=612x612&w=0&k=20&c=VRLHvzC8ihGqtgiTyYrShQVz5qTUOdeH4TfK1xLSeGo=">
+
+  <h1>🐘 GENDA SWAMI DETECTED 😂</h1>
   <h2 id="roast"></h2>
+
 </div>
 
 <script>
@@ -67,13 +95,13 @@ function start() {
   document.getElementById("screen2").style.display = "block";
 
   let texts = [
-    "🔍 Scanning Gracy's Brain...",
-    "🧠 Very Low Data Found...",
-    "😂 Detecting Drama Level...",
-    "⚠️ Overacting Detected...",
-    "💅 Attitude Level: 9999",
-    "🤡 Logic Level: Not Found",
-    "🐘 Connecting to Genda Database..."
+    "🔍 Initializing Neural Scan...",
+    "📡 Connecting to AI Servers...",
+    "🧠 Mapping Brain Activity...",
+    "📊 Running Behavioral Analysis...",
+    "⚠️ Irregular Pattern Detected...",
+    "🔎 Matching with Global Database...",
+    "🐘 Rare Species Match Found..."
   ];
 
   let i = 0;
@@ -85,7 +113,7 @@ function start() {
       clearInterval(loader);
       showFinal();
     }
-  }, 1500);
+  }, 1400);
 }
 
 function showFinal() {
@@ -93,11 +121,11 @@ function showFinal() {
   document.getElementById("final").style.display = "block";
 
   let roasts = [
-    "Gracy = Certified Drama Queen 🤣",
-    "Gracy ka dimaag buffering me hai 😂",
-    "Gracy detected as Genda Swami 🐘",
-    "System says: Too much nakhra 💅",
-    "Warning: High level nautanki found 🤡"
+    "Gracy officially upgraded to Genda Swami 🐘😂",
+    "AI says: 100% Nautanki Confirmed 🤡",
+    "System crash due to too much attitude 💅",
+    "Breaking News: Gracy joins wildlife category 😂",
+    "Error 404: Logic Not Found 🤯"
   ];
 
   let random = roasts[Math.floor(Math.random() * roasts.length)];
@@ -107,8 +135,8 @@ function showFinal() {
   audio.play();
 
   setTimeout(() => {
-    alert("😂 Share this with Gracy NOW!");
-  }, 1000);
+    alert("📢 Confidential Report Leaked 😂 Share fast!");
+  }, 1200);
 }
 </script>
 
