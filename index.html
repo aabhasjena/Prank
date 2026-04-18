@@ -1,143 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>AI Personality Report</title>
+  <meta charset="UTF-8">
+  <title>Aabhas Jena - Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Arial;
-  text-align: center;
-  background: #0d1117;
-  color: #e6edf3;
-}
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #00ff9f;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }
 
-h1 {
-  margin-top: 40px;
-  font-weight: 500;
-}
+    .terminal {
+      padding: 20px;
+      white-space: pre-line;
+      font-size: 18px;
+      line-height: 1.6;
+    }
 
-button {
-  padding: 15px 30px;
-  font-size: 18px;
-  border: none;
-  border-radius: 8px;
-  background: #238636;
-  color: white;
-  cursor: pointer;
-}
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background: #00ff9f;
+      animation: blink 1s infinite;
+    }
 
-#screen2, #final {
-  display: none;
-}
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
 
-#loadingText {
-  margin-top: 40px;
-  font-size: 22px;
-  color: #58a6ff;
-}
+    .center-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
 
-.report-box {
-  margin-top: 40px;
-  width: 60%;
-  margin-left: auto;
-  margin-right: auto;
-  background: #161b22;
-  padding: 20px;
-  border-radius: 10px;
-  text-align: left;
-  line-height: 1.6;
-}
+    h1 {
+      font-size: 48px;
+      margin: 10px 0;
+    }
 
-img {
-  width: 320px;
-  border-radius: 20px;
-  margin-top: 20px;
-  box-shadow: 0 0 20px rgba(255,255,255,0.2);
-}
-</style>
+    p {
+      color: #aaa;
+    }
+
+    .email-box {
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      border: none;
+      outline: none;
+      background: #111;
+      color: #00ff9f;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      background: #00ff9f;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .glow {
+      text-shadow: 0 0 10px #00ff9f;
+    }
+  </style>
 </head>
 
 <body>
 
-<h1>🤖 AI Personality Analysis System</h1>
-<h3>Subject: <span style="color:#f2cc60;">Gracy</span></h3>
+<div class="terminal" id="terminal"></div>
 
-<button onclick="start()">Generate Report</button>
+<div class="center-box" id="mainContent" style="display:none;">
+  <h1 class="glow">Aabhas Jena</h1>
+  <p>Building something powerful...</p>
 
-<div id="screen2">
-  <div id="loadingText"></div>
-</div>
-
-<div id="final">
-
-  <div class="report-box">
-    <h2>📄 Final Report</h2>
-    <p><strong>Name:</strong> Gracy</p>
-    <p><strong>Personality Type:</strong> Highly Unpredictable</p>
-    <p><strong>Confidence Level:</strong> 99.98%</p>
-    <p><strong>Behavior Analysis:</strong> Excessive drama patterns detected, attention-seeking signals high, logic modules unstable.</p>
-    <p><strong>Conclusion:</strong> System has matched subject with rare species...</p>
+  <div class="email-box">
+    <input type="email" placeholder="Enter email for early access">
+    <button>Notify Me</button>
   </div>
-
-  <!-- YOUR HIPPO IMAGE -->
-  <img src="https://media.istockphoto.com/id/93216623/photo/grown-hippopotamus-aged-30-years-on-a-white-background.jpg?s=612x612&w=0&k=20&c=VRLHvzC8ihGqtgiTyYrShQVz5qTUOdeH4TfK1xLSeGo=">
-
-  <h1>🐘 GENDA SWAMI DETECTED 😂</h1>
-  <h2 id="roast"></h2>
-
 </div>
 
 <script>
-function start() {
-  document.querySelector("button").style.display = "none";
-  document.getElementById("screen2").style.display = "block";
+const lines = [
+  "Initializing system...",
+  "Loading modules...",
+  "Cyber Engine: ACTIVE",
+  "Developer Mode: ENABLED",
+  "Security Layer: MAXIMUM",
+  "Launching Aabhas Jena...",
+  "Error: Too powerful to load instantly.",
+  "Rebuilding...",
+  "Finalizing...",
+];
 
-  let texts = [
-    "🔍 Initializing Neural Scan...",
-    "📡 Connecting to AI Servers...",
-    "🧠 Mapping Brain Activity...",
-    "📊 Running Behavioral Analysis...",
-    "⚠️ Irregular Pattern Detected...",
-    "🔎 Matching with Global Database...",
-    "🐘 Rare Species Match Found..."
-  ];
+let i = 0;
+const terminal = document.getElementById("terminal");
 
-  let i = 0;
-  let loader = setInterval(() => {
-    document.getElementById("loadingText").innerHTML = texts[i];
+function typeLine() {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "\n";
     i++;
-
-    if (i == texts.length) {
-      clearInterval(loader);
-      showFinal();
-    }
-  }, 1400);
+    setTimeout(typeLine, 700);
+  } else {
+    setTimeout(() => {
+      terminal.style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+    }, 1000);
+  }
 }
 
-function showFinal() {
-  document.getElementById("screen2").style.display = "none";
-  document.getElementById("final").style.display = "block";
-
-  let roasts = [
-    "Gracy officially upgraded to Genda Swami 🐘😂",
-    "AI says: 100% Nautanki Confirmed 🤡",
-    "System crash due to too much attitude 💅",
-    "Breaking News: Gracy joins wildlife category 😂",
-    "Error 404: Logic Not Found 🤯"
-  ];
-
-  let random = roasts[Math.floor(Math.random() * roasts.length)];
-  document.getElementById("roast").innerText = random;
-
-  let audio = new Audio("https://www.myinstants.com/media/sounds/vine-boom.mp3");
-  audio.play();
-
-  setTimeout(() => {
-    alert("📢 Confidential Report Leaked 😂 Share fast!");
-  }, 1200);
-}
+typeLine();
 </script>
 
 </body>
